@@ -1,6 +1,65 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* ── COLORS ─────────────────────────────────────── */
+  --color-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  --color-lime: #D2FF35;
+  --color-lime-dark: #B8E62A;
+  --color-purple: #5C2EBF;
+  --color-purple-dark: #3C1A8C;
+  --color-magenta: #E94BCB;
+  --color-pink: #F0BFD4;
+  --color-mustard: #E8A93B;
+  --color-brown: #3D2A1F;
+  --color-ink: #0E0E13;
+  --color-ink-2: #1A1A1F;
+  --color-cream: #F4EFE6;
+  --color-paper: #FBF7EE;
+
+  --color-pass: #16A34A;
+  --color-pass-bg: #DCFCE7;
+  --color-fail: #DC2626;
+  --color-fail-bg: #FEE2E2;
+  --color-gold: #F59E0B;
+  --color-gold-bg: #FEF3C7;
+  --color-nmr: #0891B2;
+  --color-nmr-bg: #CFFAFE;
+
+  --color-line: rgba(14, 14, 19, 0.10);
+
+  --color-gray-100: #ECECEF;
+  --color-gray-300: #C8C8CE;
+  --color-gray-500: #5A5A63;
+  --color-gray-700: #2A2A30;
+
+  /* ── BORDER RADIUS ───────────────────────────────── */
+  --radius-pill: 999px;
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  /* ── SHADOWS ─────────────────────────────────────── */
+  --shadow-card: 0 1px 0 rgba(14,14,19,.04), 0 12px 32px -16px rgba(14,14,19,.16);
+  --shadow-nav: 0 2px 24px -8px rgba(14,14,19,.12);
+  --shadow-phone: 0 60px 100px -40px rgba(0,0,0,.5);
+
+  /* ── LETTER SPACING ──────────────────────────────── */
+  --tracking-tighter2: -0.045em;
+  --tracking-tighter3: -0.035em;
+  --tracking-eyebrow: 0.14em;
+}
+
+@theme inline {
+  /* Reference next/font CSS variables injected at runtime */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
 
 @layer base {
   html,
@@ -15,7 +74,7 @@
 }
 
 @layer utilities {
-  /* Fluid typography matching design tokens */
+  /* Fluid typography */
   .text-display {
     font-size: clamp(56px, 9vw, 144px);
     line-height: 0.92;
@@ -53,7 +112,7 @@
     text-transform: uppercase;
   }
 
-  /* Section block padding (matches design tokens) */
+  /* Section padding */
   .block-pad {
     padding-top: clamp(72px, 9vw, 140px);
     padding-bottom: clamp(72px, 9vw, 140px);
@@ -63,7 +122,7 @@
     padding-bottom: clamp(48px, 6vw, 80px);
   }
 
-  /* Max-width wrapper */
+  /* Centred max-width wrapper */
   .wrap {
     max-width: 1280px;
     margin-left: auto;
@@ -72,7 +131,7 @@
     padding-right: clamp(20px, 4vw, 48px);
   }
 
-  /* Big footer wordmark */
+  /* Giant footer wordmark */
   .bigmark {
     font-size: clamp(80px, 22vw, 320px);
     line-height: 0.82;
@@ -80,7 +139,7 @@
     font-weight: 800;
   }
 
-  /* Stat number in proof section */
+  /* Proof section stat numbers */
   .stat-num {
     font-size: clamp(56px, 7vw, 96px);
     line-height: 0.9;
